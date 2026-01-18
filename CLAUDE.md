@@ -1,15 +1,15 @@
-# AI-Powered YouTube Video Production Assistant
+# CLAUDE.md
 
-A complete Claude Code workflow for YouTube video production - from competitor research to ready-to-record scripts.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## What This Is
+## Overview
 
-This is a Claude Code project configuration that turns Claude into your YouTube production assistant. It includes:
+This is a Claude Code skills/commands configuration for YouTube video production. Skills are in `.claude/skills/` and commands in `.claude/commands/`. User video projects go in `Ideas/`, `In Progress/`, and `Uploaded/` directories.
 
-- **7 Skills** for different stages of video production
-- **Slash commands** to invoke each skill
-- **Fact integrity rules** to prevent AI hallucination
-- **vidIQ integration** via guided copy-paste workflows
+## Requirements
+
+- **Playwright MCP** - Required for YouTube transcript extraction and YouTube Studio access
+- **vidIQ account** - For keyword validation (free works, uses copy-paste workflow since no API)
 
 ---
 
@@ -50,137 +50,6 @@ Before generating any script or content, present a verification checkpoint:
 - List all extracted claims with their sources
 - Categorize: ✅ Verified | ⚠️ Unverified | ❌ Cannot Use
 - Get user approval before proceeding
-
----
-
-## Directory Structure
-
-Set up your YouTube folder like this:
-
-```
-~/YT/                                  # Main YouTube folder
-├── CLAUDE.md                          # This file (project instructions)
-├── .claude/                           # Claude Code configuration
-│   ├── commands/                      # Slash command definitions
-│   │   ├── new-youtube-video.md
-│   │   ├── video-research.md
-│   │   ├── analyze-video-performance.md
-│   │   ├── video-presentation.md
-│   │   ├── shorts-presentation.md
-│   │   ├── vidiq-metadata.md
-│   │   └── full-video-workflow.md
-│   └── skills/                        # Skill implementations
-│       ├── new-youtube-video-skill/
-│       ├── video-research-skill/
-│       ├── analyze-video-performance-skill/
-│       ├── video-presentation-skill/
-│       ├── shorts-presentation-skill/
-│       ├── vidiq-metadata-skill/
-│       └── full-video-workflow-skill/
-├── Ideas/                             # Video concepts in development
-├── In Progress/                       # Active video projects
-└── Uploaded/                          # Completed published videos
-```
-
-**Video project folders** (in Ideas/, In Progress/, or Uploaded/) each contain:
-- `todo.md` - Progress tracker (REQUIRED)
-- `01_Script/` - Scripts and research
-- `02_Raw_Footage/` - Screen recordings and face cam
-- `03_Audio/` - Original and processed audio
-- `04_Assets/` - B-roll, graphics, music
-- `05_Project_Files/` - Video editor project files
-- `06_Exports/` - Final renders
-- `07_Thumbnails/` - Thumbnail exports
-
-## Available Skills
-
-### `/new-youtube-video`
-Creates a new video project with folder structure and todo.md. Use when:
-- "I want to create a new YouTube video"
-- "New video"
-- "Start a new video project"
-
-### `/video-research`
-Analyzes YouTube video URLs and generates optimized scripts. Use when:
-- "Analyze these videos: [URLs]"
-- "Research these competitors"
-- "Generate ideas from these videos"
-- User provides 1-10 YouTube video links
-
-### `/analyze-video-performance`
-Analyzes your uploaded video's performance using YouTube Studio analytics via Playwright MCP. Compares against competitor benchmarks. Use when:
-- "How is my video doing?"
-- "Analyze [video name] performance"
-- "Compare my video to competitors"
-- "Let's reflect on [video]"
-- "Check my analytics"
-
-### `/video-presentation`
-**GENERIC** skill that generates interactive HTML presentations for ANY video type. Creates self-contained files with various slide types. Use when:
-- "Create a presentation for my video"
-- "Make slides for this script"
-- "I need visual aids for screen recording"
-- After ANY video script is generated
-
-**Features:**
-- Asks detailed questions about design, content, and animations
-- Multiple themes: Dark Tech, Dark Finance, Dark Creative, Light Clean, Warm
-- Slide types: Title, Text, Comparison, Steps, Stats, Calculator, Verdict, Quote, Source, Code, CTA, Timeline, Pros/Cons
-- Click-to-advance for easy screen recording
-- Presenter notes (N key) hidden from recording
-
-### `/shorts-presentation`
-Creates vertical (9:16) animated presentations for YouTube Shorts, TikTok, and Reels. Optimized for 30-60 second content.
-
-**Triggers:**
-- "Create a short" / "new short" / "short video"
-- "Make a shorts presentation"
-- "YouTube Short" / "TikTok" / "Reel"
-- "Vertical video" / "9:16"
-
-**Features:**
-- 1080x1920 vertical format (FIXED dimensions, NOT percentages)
-- Large, bold typography (minimum 48px)
-- High contrast colors for mobile viewing
-- Fast-paced slide design (3-5 seconds per slide)
-- Fetches YouTube transcripts via Playwright MCP
-- Verifies facts via WebSearch before including
-- Creates `narration-guide.md` for shorts
-
-### `/vidiq-metadata`
-Generates YouTube-ready metadata (title, description, tags, hashtags) with vidIQ validation via guided copy-paste workflow. Use when:
-- "Generate metadata"
-- "Create metadata for [video]"
-- "Prepare for upload"
-- "I need title, description, and tags"
-- After script is complete and ready for upload
-
-**Features:**
-- Structured copy-paste workflow for vidIQ data (no automation required)
-- Keyword validation with score, volume, competition, trend
-- Title optimization with vidIQ AI suggestions
-- Tag generation from keywords + competitor analysis
-- Graceful fallbacks if vidIQ is skipped or unavailable
-- Creates `metadata.md` with copy-paste ready sections
-- Pre-upload checklist included
-
-### `/full-video-workflow`
-**Complete pre-production workflow** that chains research → ideation → project creation → script → presentation in one seamless flow. Use when:
-- "Full workflow"
-- "Complete pre-production"
-- "Research and create video"
-- "Analyze competitors and make a video"
-- User wants to go from competitor URLs to ready-to-record in one session
-
-**Features:**
-- Analyzes 1-10 competitor videos via Playwright MCP
-- Generates 3-5 video ideas with virality scores
-- Creates full project folder structure
-- Runs VERIFICATION CHECKPOINT (fact integrity)
-- Generates adaptive script (structure fits content type)
-- Prompts for vidIQ validation and AI review
-- Offers presentation generation at the end
-- Creates research.md and todo.md automatically
 
 ---
 
@@ -289,26 +158,3 @@ Different topics need different structures:
 4. **Problem Agitation:** "If you're struggling with [X]..."
 5. **Curiosity Gap:** "There's a reason [experts] do this..."
 
----
-
-## Requirements
-
-This workflow works best with:
-- **Claude Code** (Claude's official CLI)
-- **Playwright MCP** (for YouTube transcript extraction and YouTube Studio access)
-- **vidIQ** (free or paid account for keyword validation)
-
----
-
-## Getting Started
-
-1. Copy this `.claude/` folder and `CLAUDE.md` to your YouTube project folder
-2. Install Playwright MCP in Claude Code
-3. Run `/new-youtube-video` to create your first project
-4. Or run `/full-video-workflow` with competitor URLs for end-to-end pre-production
-
----
-
-## License
-
-MIT - Use freely, modify as needed, credit appreciated.
